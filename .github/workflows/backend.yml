@@ -8,6 +8,10 @@ on:
   pull_request:
     paths:
       - "apigateway/**"
+      - ".github/workflows/backend.yml"
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -27,6 +31,8 @@ jobs:
         working-directory: ./apigateway
         run: ./mvnw spotless:check
 
-      - name: Build with Maven
+      - name: Build and test with Maven
         working-directory: ./apigateway
-        run: ./mvnw verify -DskipTests
+        env:
+          SPRING_PROFILES_ACTIVE: test
+        run: ./mvnw -B verify
