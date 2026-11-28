@@ -34,9 +34,9 @@ On Linux with Java 21, from `apigateway/`:
 SPRING_PROFILES_ACTIVE=test bash ./mvnw -B spotless:check verify
 ```
 
-The isolated test profile uses H2 and a synthetic signing value. Existing CI still
-skips tests; changing repository workflows requires a separate scoped owner task.
-H2 checks do not prove PostgreSQL migration compatibility.
+Backend CI runs Spotless and the test suite with the isolated test profile. The
+profile uses H2 and a synthetic signing value. PostgreSQL migration checks
+require a separate PostgreSQL environment.
 
 ## Impact and rollback
 
